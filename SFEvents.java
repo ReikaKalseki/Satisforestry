@@ -143,26 +143,7 @@ public class SFEvents {
 			}
 		}
 	}
-	/*
-	@SubscribeEvent
-	public void tagPlayerMotions(LivingUpdateEvent evt) {
-		if (evt.entityLiving instanceof EntityPlayer && !evt.entityLiving.worldObj.isRemote) {
-			EntityPlayer ep = (EntityPlayer)evt.entityLiving;
-			boolean fwd = KeyWatcher.instance.isKeyDown(ep, Key.FORWARD);
-			boolean back = KeyWatcher.instance.isKeyDown(ep, Key.BACK);
-			boolean left = KeyWatcher.instance.isKeyDown(ep, Key.LEFT);
-			boolean right = KeyWatcher.instance.isKeyDown(ep, Key.RIGHT);
-			double v = ep.isSneaking() ? 0.3 : 1;
-			double fwdSpeed = fwd == back ? 0 : (fwd ? v : -v);
-			double sideSpeed = left == right ? 0 : (left ? v : -v); //+ve to left
-			float f4 = MathHelper.sin(ep.rotationYaw * (float)Math.PI / 180.0F);
-			float f5 = MathHelper.cos(ep.rotationYaw * (float)Math.PI / 180.0F);
-			double motionX = sideSpeed * f5 - fwdSpeed * f4;
-			double motionZ = fwdSpeed * f5 + sideSpeed * f4;
-			ReikaJavaLibrary.pConsole(fwdSpeed+" / "+sideSpeed+" @ "+ep.rotationYaw+" : "+motionX+", "+motionZ);
-		}
-	}
-	 */
+
 	@SubscribeEvent
 	public void boostSlugMining(net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed evt) {
 		ItemStack is = evt.entityPlayer.getCurrentArmor(3); //helmet
@@ -179,7 +160,7 @@ public class SFEvents {
 	@SubscribeEvent
 	public void onAddArmor(AddToSlotEvent evt) {
 		int id = evt.slotID;
-		if (evt.inventory instanceof InventoryPlayer && evt.slotID == 39) { //head armor
+		if (evt.slotID == 39 && evt.inventory instanceof InventoryPlayer) { //head armor
 			ItemStack is = evt.getItem();
 			if (is == null || SFBlocks.SLUG.matchWith(is)) {
 				ItemBlockPowerSlug.removeBonuses(((InventoryPlayer)evt.inventory).player);
@@ -190,7 +171,7 @@ public class SFEvents {
 	@SubscribeEvent
 	public void onRemoveArmor(RemoveFromSlotEvent evt) {
 		int id = evt.slotID;
-		if (evt.slotID == 39) { //head armor
+		if (evt.slotID == 39 && evt.inventory instanceof InventoryPlayer) { //head armor
 			ItemStack is = evt.getItem();
 			if (is != null && SFBlocks.SLUG.matchWith(is)) {
 				ItemBlockPowerSlug.removeBonuses(((InventoryPlayer)evt.inventory).player);
@@ -353,42 +334,6 @@ public class SFEvents {
 		}
 	}
 
-	/*
-	@SubscribeEvent
-	public void tagCavePlayers(LivingUpdateEvent evt) {
-		if (evt.entityLiving instanceof EntityPlayer && !evt.entityLiving.worldObj.isRemote) {
-			long time = evt.entityLiving.worldObj.getTotalWorldTime();
-			if (time%10 == 0 && BiomewideFeatureGenerator.instance.isInCave(evt.entityLiving.worldObj, evt.entityLiving.posX, evt.entityLiving.posY, evt.entityLiving.posZ)) {
-				evt.entityLiving.getEntityData().setLong("biomecavetick", time);
-			}
-		}
-	}
-	 */
-	/*
-	@SubscribeEvent
-	@SideOnly(Side.CLIENT)
-	public void brighterDarkness(LightVisualBrightnessEvent evt) {
-		if (Satisforestry.isPinkForest(evt.getBiome())) {
-			;//evt.brightness = evt.getBrightnessFor(Math.max(1, evt.lightLevel));
-		}
-	}
-
-	@SubscribeEvent
-	@SideOnly(Side.CLIENT)
-	public void brighterDarkness(LightMixedBrightnessEvent evt) {
-		if (Satisforestry.isPinkForest(evt.getBiome())) {
-			;//evt.value = evt.getBrightnessFor(evt.blockLight, Math.max(1, evt.skyLight));
-		}
-	}
-	 */
-	/*
-	@SubscribeEvent
-	public void spidersAtAllBrightness(CheckSpawn evt) {
-		if (evt.entity instanceof EntitySpider && this.isPinkForest(evt.entity.worldObj, MathHelper.floor_float(evt.x), MathHelper.floor_float(evt.z))) {
-			evt.setResult(Result.ALLOW);
-		}
-	}
-	 */
 	@SubscribeEvent
 	public void fallproofSpiders(LivingHurtEvent evt) {
 		if (evt.entity instanceof EntitySpider && evt.source == DamageSource.fall && Satisforestry.isPinkForest(evt.entity.worldObj, MathHelper.floor_double(evt.entity.posX), MathHelper.floor_double(evt.entity.posZ))) {

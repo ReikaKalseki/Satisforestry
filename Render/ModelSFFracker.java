@@ -2,19 +2,15 @@ package Reika.Satisforestry.Render;
 
 import org.lwjgl.opengl.GL11;
 
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraftforge.client.model.ModelFormatException;
 import net.minecraftforge.client.model.obj.GroupObject;
-import net.minecraftforge.client.model.obj.WavefrontObject;
 
+import Reika.DragonAPI.Base.ObjModelBase;
 import Reika.Satisforestry.Satisforestry;
 import Reika.Satisforestry.Miner.TileFrackingPressurizer.Thumper;
 
 
-public class ModelSFFracker extends WavefrontObject {
-
-	private GroupObject chassis;
-	private GroupObject lightbar;
+public class ModelSFFracker extends ObjModelBase {
 
 	private final GroupObject[] thumpers = new GroupObject[4];
 	private final GroupObject[] vents = new GroupObject[4];
@@ -22,30 +18,18 @@ public class ModelSFFracker extends WavefrontObject {
 	public ModelSFFracker(String path) throws ModelFormatException {
 		super("SF Fracker", Satisforestry.class.getResourceAsStream(path));
 
-		chassis = this.findGroupObject("ThumperBody");
-		lightbar = this.findGroupObject("ThumperLightbar");
-		thumpers[0] = this.findGroupObject("ThumperRod");
-		thumpers[1] = this.findGroupObject("ThumperRod2");
-		thumpers[2] = this.findGroupObject("ThumperRod3");
-		thumpers[3] = this.findGroupObject("ThumperRod4");
-		vents[0] = this.findGroupObject("ThumperVent");
-		vents[1] = this.findGroupObject("ThumperVent2");
-		vents[2] = this.findGroupObject("ThumperVent3");
-		vents[3] = this.findGroupObject("ThumperVent4");
-	}
-
-	private GroupObject findGroupObject(String s) {
-		for (GroupObject g : groupObjects) {
-			if (g.name.equals(s))
-				return g;
-		}
-		return null;
+		thumpers[0] = this.getObject("ThumperRod");
+		thumpers[1] = this.getObject("ThumperRod2");
+		thumpers[2] = this.getObject("ThumperRod3");
+		thumpers[3] = this.getObject("ThumperRod4");
+		vents[0] = this.getObject("ThumperVent");
+		vents[1] = this.getObject("ThumperVent2");
+		vents[2] = this.getObject("ThumperVent3");
+		vents[3] = this.getObject("ThumperVent4");
 	}
 
 	public void drawChassis(double ventExt) {
-		if (chassis == null)
-			return;
-		chassis.render();
+		this.draw("ThumperBody");
 		int[][] ventOffsets = new int[4][2];
 		ventOffsets[2][0] = 1;
 		ventOffsets[2][1] = 0;
@@ -78,14 +62,7 @@ public class ModelSFFracker extends WavefrontObject {
 	}
 
 	public void drawLightbar(int c) {
-		if (lightbar == null)
-			return;
-		Tessellator v5 = Tessellator.instance;
-		v5.startDrawing(lightbar.glDrawingMode);
-		v5.setBrightness(240);
-		v5.setColorOpaque_I(c);
-		lightbar.render(v5);
-		v5.draw();
+		this.draw("ThumperLightbar", 240, c);
 	}
 
 }

@@ -17,7 +17,6 @@ import java.util.Locale;
 import java.util.Random;
 
 import net.minecraft.block.Block;
-import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
@@ -32,7 +31,6 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
-import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
@@ -49,9 +47,9 @@ import Reika.DragonAPI.Instantiable.Rendering.ColorBlendList;
 import Reika.DragonAPI.Libraries.ReikaAABBHelper;
 import Reika.DragonAPI.Libraries.IO.ReikaSoundHelper;
 import Reika.DragonAPI.Libraries.Java.ReikaRandomHelper;
-import Reika.DragonAPI.Libraries.Rendering.ReikaColorAPI;
 import Reika.DragonAPI.Libraries.World.ReikaBlockHelper;
 import Reika.DragonAPI.ModInteract.Bees.BasicFlowerProvider;
+import Reika.DragonAPI.ModInteract.Bees.BasicFruit;
 import Reika.DragonAPI.ModInteract.Bees.BasicGene;
 import Reika.DragonAPI.ModInteract.Bees.BeeAlleleRegistry.Effect;
 import Reika.DragonAPI.ModInteract.Bees.BeeAlleleRegistry.Fertility;
@@ -76,7 +74,6 @@ import Reika.DragonAPI.ModInteract.Bees.TreeAlleleRegistry.Sappiness;
 import Reika.DragonAPI.ModInteract.Bees.TreeAlleleRegistry.Yield;
 import Reika.DragonAPI.ModInteract.Bees.TreeSpecies;
 import Reika.DragonAPI.ModInteract.Bees.TreeSpecies.BasicTreeSpecies;
-import Reika.DragonAPI.ModInteract.Bees.TreeSpecies.NoLocaleDescriptionFruit;
 import Reika.DragonAPI.ModInteract.Bees.TreeSpecies.TreeBranch;
 import Reika.DragonAPI.ModInteract.ItemHandlers.ForestryHandler;
 import Reika.DragonAPI.ModInteract.ItemHandlers.MagicBeesHandler;
@@ -117,7 +114,6 @@ import forestry.api.genetics.AlleleManager;
 import forestry.api.genetics.IAlleleFlowers;
 import forestry.api.genetics.IEffectData;
 import forestry.api.genetics.IFlowerProvider;
-import forestry.api.genetics.IFruitFamily;
 import forestry.api.lepidopterology.EnumButterflyChromosome;
 import forestry.api.lepidopterology.IAlleleButterflyEffect;
 import forestry.api.lepidopterology.IEntityButterfly;
@@ -152,30 +148,6 @@ public class SFBees {
 
 	private static final IAlleleFruit paleberryFruit = new PaleberryFruit();
 
-	private static final IFruitFamily paleberryFamily = new IFruitFamily() {
-
-		@Override
-		public String getUID() {
-			return "paleberry";
-		}
-
-		@Override
-		public String getName() {
-			return "Paleberries";
-		}
-
-		@Override
-		public String getScientific() {
-			return "Pomus Pallidus";
-		}
-
-		@Override
-		public String getDescription() {
-			return "Paleberries";
-		}
-
-	};
-
 	public static void register() {
 		baseSpecies.register();
 		paleberrySpecies.register();
@@ -184,7 +156,7 @@ public class SFBees {
 		baseSpecies.addBreeding("Exotic", "Forest", 15);
 
 		treeSpecies.register();
-		treeSpecies.addSuitableFruit(paleberryFamily);
+		treeSpecies.addSuitableFruit(paleberryFruit.getProvider().getFamily());
 
 		basicPinkSpecies.register();
 		grassSpriteSpecies.register();
@@ -894,31 +866,10 @@ public class SFBees {
 
 	}
 
-	private static class BerryProvider implements IFruitProvider, NoLocaleDescriptionFruit {
+	private static class BerryProvider extends BasicFruit {
 
 		private BerryProvider() {
-
-		}
-
-		@Override
-		public IFruitFamily getFamily() {
-			return paleberryFamily;
-		}
-
-		@Override
-		public int getColour(ITreeGenome genome, IBlockAccess world, int x, int y, int z, int ripeningTime) {
-			float f = ripeningTime/(float)this.getRipeningPeriod();
-			int c = 0xff4a22;
-			if (f <= 0.5)
-				return 0xffffff;
-			else if (f >= 1)
-				return c;
-			return ReikaColorAPI.mixColors(c, 0xffffff, (f-0.5F)/0.5F);
-		}
-
-		@Override
-		public boolean markAsFruitLeaf(ITreeGenome genome, World world, int x, int y, int z) {
-			return genome != null && world != null && world.rand.nextFloat() < genome.getYield();
+			super("paleberry", "Paleberries", "Pomus Pallidus", 0xff4a22);
 		}
 
 		@Override
@@ -934,46 +885,6 @@ public class SFBees {
 		@Override
 		public ItemStack[] getSpecialty() {
 			return new ItemStack[] {new ItemStack(Satisforestry.paleberry)};
-		}
-
-		@Override
-		public ItemStack[] getFruits(ITreeGenome genome, World world, int x, int y, int z, int ripeningTime) {
-			float f = ripeningTime/(float)this.getRipeningPeriod();
-			if (world.rand.nextFloat() < 0.2*genome.getYield())
-				return f < 0.75 ? new ItemStack[0] : this.getSpecialty();
-				else
-					return f < 0.95 ? new ItemStack[0] : this.getProducts();
-		}
-
-		/** This is in fact a locale key, and is automatically prepended with "for." */
-		@Override
-		public String getDescription() {
-			return this.getDirectDescription();
-		}
-
-		@Override
-		public String getDirectDescription() {
-			return "Paleberries";
-		}
-
-		@Override
-		public short getIconIndex(ITreeGenome genome, IBlockAccess world, int x, int y, int z, int ripeningTime, boolean fancy) {
-			return 1000;
-		}
-
-		@Override
-		public boolean requiresFruitBlocks() {
-			return false;
-		}
-
-		@Override
-		public boolean trySpawnFruitBlock(ITreeGenome genome, World world, int x, int y, int z) {
-			return false;
-		}
-
-		@Override
-		public void registerIcons(IIconRegister register) {
-
 		}
 
 	}

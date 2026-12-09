@@ -238,7 +238,7 @@ public class BlockDecoration extends Block {
 					h = (float)ReikaRandomHelper.getRandomBetween(10D, 16D, renderRand);
 					double dy = this == STALACTITE ? 16-h : 0;
 					while (w >= 1 && (world.getBlock(x, y0, z).isAir(world, x, y0, z) || world.getBlock(x, y0, z) == b)) {
-						ReikaRenderHelper.renderBlockSubCube(x, y, z, 8-w, dy, 8-w, w*2, h, w*2, v5, rb, SFBlocks.CAVESHIELD.getBlockInstance(), 0);
+						ReikaRenderHelper.renderBlockSubCube(x, y, z, 8-w, dy, 8-w, w*2, h, w*2, rb, SFBlocks.CAVESHIELD.getBlockInstance(), 0);
 						if (this == STALAGMITE)
 							dy += h;
 						w -= ReikaRandomHelper.getRandomBetween(1D, 3D, renderRand);
@@ -264,7 +264,7 @@ public class BlockDecoration extends Block {
 								double z1 = z+k/(double)div;
 								double noise = renderNoise3D.getValue(x1*f, y1*f, z1*f);
 								if (Math.abs(noise) < 0.125) {
-									ReikaRenderHelper.renderBlockSubCube(x, y, z, (x1-x)*16, (y1-y)*16, (z1-z)*16, 16D/div, v5, rb, SFBlocks.CAVESHIELD.getBlockInstance(), 0);
+									ReikaRenderHelper.renderBlockSubCube(x, y, z, (x1-x)*16, (y1-y)*16, (z1-z)*16, 16D/div, rb, SFBlocks.CAVESHIELD.getBlockInstance(), 0);
 									flag = true;
 								}
 							}
