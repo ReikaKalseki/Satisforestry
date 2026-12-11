@@ -17,7 +17,7 @@ import Reika.DragonAPI.Libraries.IO.ReikaTextureHelper;
 import Reika.DragonAPI.Libraries.Rendering.ReikaRenderHelper;
 import Reika.Satisforestry.GuiSFBlueprint;
 import Reika.Satisforestry.Satisforestry;
-import Reika.Satisforestry.Blocks.BlockMinerMulti.MinerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockMinerMulti.MinerBlocks;
 import Reika.Satisforestry.Miner.TileNodeHarvester;
 import Reika.Satisforestry.Miner.TileResourceHarvesterBase;
 import Reika.Satisforestry.Registry.SFBlocks;

@@ -15,8 +15,8 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.world.IBlockAccess;
 
 import Reika.DragonAPI.Base.ISBRH;
-import Reika.Satisforestry.Blocks.BlockPinkGrass.GrassTypes;
-import Reika.Satisforestry.Blocks.BlockPinkSapling;
+import Reika.Satisforestry.Blocks.Plant.BlockPinkSapling;
+import Reika.Satisforestry.Blocks.Plant.BlockPinkGrass.GrassTypes;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 

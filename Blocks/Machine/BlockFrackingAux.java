@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Machine;
 
 import java.util.List;
 
@@ -27,8 +27,8 @@ import Reika.DragonAPI.Instantiable.Data.Immutable.Coordinate;
 import Reika.DragonAPI.Libraries.Java.ReikaJavaLibrary;
 import Reika.Satisforestry.SFClient;
 import Reika.Satisforestry.Satisforestry;
-import Reika.Satisforestry.Blocks.BlockFrackingNode.TileFrackingNode;
-import Reika.Satisforestry.Blocks.BlockFrackingPressurizer.TileFrackingExtractor;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingNode.TileFrackingNode;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingPressurizer.TileFrackingExtractor;
 import Reika.Satisforestry.Config.NodeResource.Purity;
 import Reika.Satisforestry.Config.ResourceFluid;
 import Reika.Satisforestry.Registry.SFBlocks;

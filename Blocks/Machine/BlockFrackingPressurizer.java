@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Machine;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -21,8 +21,8 @@ import Reika.DragonAPI.Interfaces.TileEntity.BreakAction;
 import Reika.DragonAPI.Libraries.ReikaAABBHelper;
 import Reika.DragonAPI.Libraries.ReikaDirectionHelper;
 import Reika.RotaryCraft.API.Interfaces.RCPipe;
-import Reika.Satisforestry.Blocks.BlockFrackerMulti.FrackerBlocks;
-import Reika.Satisforestry.Blocks.BlockFrackingAux.TileFrackingAux;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackerMulti.FrackerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingAux.TileFrackingAux;
 import Reika.Satisforestry.Miner.TileFrackingPressurizer.TileFrackingPressurizerEU;
 import Reika.Satisforestry.Miner.TileFrackingPressurizer.TileFrackingPressurizerRC;
 import Reika.Satisforestry.Miner.TileFrackingPressurizer.TileFrackingPressurizerRF;

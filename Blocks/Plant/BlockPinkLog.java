@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Plant;
 
 import java.util.List;
 

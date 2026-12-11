@@ -22,8 +22,8 @@ import Reika.DragonAPI.ModInteract.ItemHandlers.IC2Handler;
 import Reika.DragonAPI.ModInteract.ItemHandlers.IC2Handler.IC2Stacks;
 import Reika.DragonAPI.ModRegistry.PowerTypes;
 import Reika.RotaryCraft.API.RecipeInterface;
-import Reika.Satisforestry.Blocks.BlockFrackerMulti.FrackerBlocks;
-import Reika.Satisforestry.Blocks.BlockMinerMulti.MinerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackerMulti.FrackerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockMinerMulti.MinerBlocks;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 import cpw.mods.fml.common.registry.GameRegistry;

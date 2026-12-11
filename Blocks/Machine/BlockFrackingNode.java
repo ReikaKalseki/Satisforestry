@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Machine;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -37,8 +37,9 @@ import Reika.DragonAPI.Libraries.Java.ReikaRandomHelper;
 import Reika.RotaryCraft.API.Interfaces.EnvironmentalHeatSource;
 import Reika.Satisforestry.SFClient;
 import Reika.Satisforestry.Satisforestry;
-import Reika.Satisforestry.Blocks.BlockFrackingAux.TileFrackingAux;
 import Reika.Satisforestry.Blocks.BlockResourceNode.ResourceNode;
+import Reika.Satisforestry.Blocks.PointSpawnBlock;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingAux.TileFrackingAux;
 import Reika.Satisforestry.Config.BiomeConfig;
 import Reika.Satisforestry.Config.NodeResource.NodeEffect;
 import Reika.Satisforestry.Config.NodeResource.Purity;
@@ -127,7 +128,7 @@ public class BlockFrackingNode extends BlockContainer implements PointSpawnBlock
 		TileEntity te = iba.getTileEntity(x, y, z);
 		if (te instanceof TileFrackingNode) {
 			TileFrackingNode tf = (TileFrackingNode)te;
-			Fluid f = tf.resource.getFluid();/*
+			Fluid f = tf.getResource().getFluid();/*
 			int temp = f.getTemperature();
 			if (temp >= SourceType.LAVA.approxTemperature)
 				return SourceType.LAVA;

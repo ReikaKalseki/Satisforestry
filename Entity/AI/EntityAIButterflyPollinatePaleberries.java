@@ -2,7 +2,7 @@ package Reika.Satisforestry.Entity.AI;
 
 import net.minecraft.world.World;
 
-import Reika.Satisforestry.Blocks.BlockPinkGrass.GrassTypes;
+import Reika.Satisforestry.Blocks.Plant.BlockPinkGrass.GrassTypes;
 import Reika.Satisforestry.Registry.SFBlocks;
 import Reika.Satisforestry.Registry.SFOptions;
 

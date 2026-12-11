@@ -15,7 +15,7 @@ import Reika.DragonAPI.Instantiable.Data.Immutable.Coordinate;
 import Reika.DragonAPI.Instantiable.Math.Noise.SimplexNoiseGenerator;
 import Reika.DragonAPI.Libraries.MathSci.ReikaMathLibrary;
 import Reika.Satisforestry.Satisforestry;
-import Reika.Satisforestry.Blocks.BlockPinkGrass.GrassTypes;
+import Reika.Satisforestry.Blocks.Plant.BlockPinkGrass.GrassTypes;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 public class WorldGenPinkGrass extends WorldGenerator {

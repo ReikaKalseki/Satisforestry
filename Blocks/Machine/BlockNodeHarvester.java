@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Machine;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.tileentity.TileEntity;

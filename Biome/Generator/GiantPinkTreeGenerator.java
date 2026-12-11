@@ -12,8 +12,8 @@ import Reika.DragonAPI.Libraries.Java.ReikaRandomHelper;
 import Reika.DragonAPI.Libraries.MathSci.ReikaPhysicsHelper;
 import Reika.DragonAPI.Libraries.World.ReikaWorldHelper;
 import Reika.Satisforestry.Satisforestry;
-import Reika.Satisforestry.Blocks.BlockGiantTreeCache.TileGiantTreeCache;
 import Reika.Satisforestry.Blocks.BlockPowerSlug;
+import Reika.Satisforestry.Blocks.Plant.BlockGiantTreeCache.TileGiantTreeCache;
 import Reika.Satisforestry.Registry.SFBlocks;
 import Reika.Satisforestry.Registry.SFOptions;
 

@@ -22,9 +22,9 @@ import Reika.DragonAPI.Instantiable.Effects.LightningBolt;
 import Reika.DragonAPI.Instantiable.Math.Spline.SplineType;
 import Reika.DragonAPI.Libraries.Java.ReikaRandomHelper;
 import Reika.DragonAPI.Libraries.MathSci.ReikaMathLibrary;
-import Reika.Satisforestry.Blocks.BlockFrackingAux.TileFrackingAux;
-import Reika.Satisforestry.Blocks.BlockFrackingNode;
-import Reika.Satisforestry.Blocks.BlockFrackingNode.TileFrackingNode;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingAux.TileFrackingAux;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingNode;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingNode.TileFrackingNode;
 import Reika.Satisforestry.Config.ResourceFluid;
 
 

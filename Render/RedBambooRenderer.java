@@ -14,7 +14,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import Reika.DragonAPI.Base.ISBRH;
 import Reika.DragonAPI.Libraries.Java.ReikaRandomHelper;
 import Reika.DragonAPI.Libraries.Rendering.ReikaColorAPI;
-import Reika.Satisforestry.Blocks.BlockRedBamboo;
+import Reika.Satisforestry.Blocks.Plant.BlockRedBamboo;
 
 public class RedBambooRenderer extends ISBRH {
 

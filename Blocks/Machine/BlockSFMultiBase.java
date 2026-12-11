@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Machine;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +31,7 @@ import Reika.DragonAPI.Libraries.Registry.ReikaItemHelper;
 import Reika.RotaryCraft.API.Power.ShaftPowerReceiver;
 import Reika.Satisforestry.Satisforestry;
 import Reika.Satisforestry.Blocks.BlockResourceNode.ResourceNode;
-import Reika.Satisforestry.Miner.TileNodeHarvester.TileNodeHarvesterRC;
+import Reika.Satisforestry.Miner.TileFrackingPressurizer.TileFrackingPressurizerRC;
 import Reika.Satisforestry.Miner.TileResourceHarvesterBase;
 import Reika.Satisforestry.Registry.SFBlocks;
 
@@ -358,19 +358,19 @@ public abstract class BlockSFMultiBase<S> extends BlockMultiBlock<S> implements 
 
 		@Override
 		public void setOmega(int omega) {
-			if (this.getRoot() instanceof TileNodeHarvesterRC)
+			if (this.getRoot() instanceof TileFrackingPressurizerRC)
 				((ShaftPowerReceiver)this.getRoot()).setOmega(omega);
 		}
 
 		@Override
 		public void setTorque(int torque) {
-			if (this.getRoot() instanceof TileNodeHarvesterRC)
+			if (this.getRoot() instanceof TileFrackingPressurizerRC)
 				((ShaftPowerReceiver)this.getRoot()).setTorque(torque);
 		}
 
 		@Override
 		public void setPower(long power) {
-			if (this.getRoot() instanceof TileNodeHarvesterRC)
+			if (this.getRoot() instanceof TileFrackingPressurizerRC)
 				((ShaftPowerReceiver)this.getRoot()).setPower(power);
 		}
 

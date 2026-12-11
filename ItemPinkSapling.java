@@ -6,7 +6,7 @@ import net.minecraft.util.IIcon;
 
 import Reika.DragonAPI.Instantiable.MetadataItemBlock;
 import Reika.Satisforestry.Biome.Generator.PinkTreeGeneratorBase.PinkTreeTypes;
-import Reika.Satisforestry.Blocks.BlockPinkSapling;
+import Reika.Satisforestry.Blocks.Plant.BlockPinkSapling;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

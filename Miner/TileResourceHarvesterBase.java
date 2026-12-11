@@ -16,9 +16,9 @@ import Reika.DragonAPI.Interfaces.TileEntity.ChunkLoadingTile;
 import Reika.DragonAPI.Libraries.Java.ReikaStringParser;
 import Reika.DragonAPI.Libraries.MathSci.ReikaMathLibrary;
 import Reika.Satisforestry.Blocks.BlockResourceNode.ResourceNode;
-import Reika.Satisforestry.Blocks.BlockSFMultiBase.TileMinerConnection;
-import Reika.Satisforestry.Blocks.BlockSFMultiBase.TilePowerConnection;
-import Reika.Satisforestry.Blocks.BlockSFMultiBase.TileShaftConnection;
+import Reika.Satisforestry.Blocks.Machine.BlockSFMultiBase.TileMinerConnection;
+import Reika.Satisforestry.Blocks.Machine.BlockSFMultiBase.TilePowerConnection;
+import Reika.Satisforestry.Blocks.Machine.BlockSFMultiBase.TileShaftConnection;
 import Reika.Satisforestry.Registry.SFOptions;
 
 import cpw.mods.fml.common.FMLCommonHandler;

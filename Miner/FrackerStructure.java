@@ -17,7 +17,7 @@ import Reika.DragonAPI.Interfaces.BlockCheck;
 import Reika.DragonAPI.ModInteract.ItemHandlers.BCPipeHandler;
 import Reika.DragonAPI.ModInteract.ItemHandlers.ThermalDuctHandler;
 import Reika.RotaryCraft.Base.BlockRotaryCraftMachine;
-import Reika.Satisforestry.Blocks.BlockFrackerMulti.FrackerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackerMulti.FrackerBlocks;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 public class FrackerStructure {

@@ -35,7 +35,7 @@ import Reika.DragonAPI.Libraries.Registry.ReikaItemHelper;
 import Reika.DragonAPI.Libraries.Rendering.ReikaColorAPI;
 import Reika.DragonAPI.Libraries.Rendering.ReikaGuiAPI;
 import Reika.DragonAPI.Libraries.Rendering.ReikaRenderHelper;
-import Reika.Satisforestry.Blocks.BlockFrackingPressurizer.TileFrackingExtractor;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingPressurizer.TileFrackingExtractor;
 import Reika.Satisforestry.Miner.FrackerStructure;
 import Reika.Satisforestry.Miner.MinerStructure;
 import Reika.Satisforestry.Registry.SFBlocks;

@@ -1,4 +1,4 @@
-package Reika.Satisforestry.Blocks;
+package Reika.Satisforestry.Blocks.Plant;
 
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;

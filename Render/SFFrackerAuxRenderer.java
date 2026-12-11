@@ -16,8 +16,8 @@ import Reika.DragonAPI.Instantiable.Rendering.StructureRenderer;
 import Reika.DragonAPI.Libraries.IO.ReikaTextureHelper;
 import Reika.Satisforestry.GuiSFBlueprint;
 import Reika.Satisforestry.Satisforestry;
-import Reika.Satisforestry.Blocks.BlockFrackerMulti.FrackerBlocks;
-import Reika.Satisforestry.Blocks.BlockFrackingPressurizer.TileFrackingExtractor;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackerMulti.FrackerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingPressurizer.TileFrackingExtractor;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 

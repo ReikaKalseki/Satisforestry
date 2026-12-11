@@ -8,7 +8,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import Reika.DragonAPI.Instantiable.Data.BlockStruct.FilledBlockArray;
 import Reika.DragonAPI.Instantiable.Data.BlockStruct.FilledBlockArray.BlockMatchFailCallback;
 import Reika.DragonAPI.Libraries.ReikaDirectionHelper;
-import Reika.Satisforestry.Blocks.BlockMinerMulti.MinerBlocks;
+import Reika.Satisforestry.Blocks.Machine.BlockMinerMulti.MinerBlocks;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 public class MinerStructure {

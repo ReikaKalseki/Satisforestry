@@ -11,9 +11,9 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
 import Reika.DragonAPI.Libraries.IO.ReikaTextureHelper;
-import Reika.Satisforestry.Blocks.BlockFrackingAux.TileFrackingAux;
-import Reika.Satisforestry.Blocks.BlockFrackingNode.TileFrackingNode;
 import Reika.Satisforestry.Blocks.BlockResourceNode.ResourceNode;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingAux.TileFrackingAux;
+import Reika.Satisforestry.Blocks.Machine.BlockFrackingNode.TileFrackingNode;
 import Reika.Satisforestry.Config.NodeResource;
 import Reika.Satisforestry.Config.ResourceFluid;
 
