@@ -40,7 +40,7 @@ public class BlockGasEmitter extends BlockContainer {
 	public BlockGasEmitter(Material mat) {
 		super(mat);
 		this.setCreativeTab(Satisforestry.tabCreative);
-		this.setResistance(60000);
+		this.setResistance(12);
 	}
 
 	@Override
