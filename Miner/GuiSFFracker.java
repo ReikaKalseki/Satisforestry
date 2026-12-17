@@ -20,6 +20,7 @@ import Reika.Satisforestry.Config.ResourceFluid;
 public class GuiSFFracker extends GuiSFHarvesterBase<TileFrackingPressurizer> {
 
 	private final ArrayList<TileFrackingAux> satellites = new ArrayList();
+
 	public GuiSFFracker(EntityPlayer ep, TileFrackingPressurizer te) {
 		super(ep, te);
 

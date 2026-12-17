@@ -171,7 +171,7 @@ public abstract class TileNodeHarvester extends TileResourceHarvesterBase<TileRe
 			drillSpinAngle -= this.getDrillSpeed(MAX_DRILL_SPEED);
 			lastDrillYPos = drillYPos;
 			drillYPos = this.getDrillVerticalOffsetScale(0.75, 2, !isActiveThisTick);
-			if (isActiveThisTick && spoolState == SpoolingStates.ACTIVE) {
+			if (isActiveThisTick && (spoolState == SpoolingStates.ACTIVE || (spoolState == SpoolingStates.LOWER2 && spoolTime >= SpoolingStates.LOWER2.duration-16))) {
 				this.spawnMiningFX(world, x, y, z);
 			}
 		}

@@ -9,11 +9,11 @@ import Reika.DragonAPI.Base.CoreContainer;
 import Reika.DragonAPI.Libraries.MathSci.ReikaMathLibrary;
 
 
-public class ContainerSFMiner extends CoreContainer {
+public class ContainerSFHarvester extends CoreContainer {
 
 	private final TileResourceHarvesterBase tile;
 
-	public ContainerSFMiner(EntityPlayer player, TileResourceHarvesterBase te) {
+	public ContainerSFHarvester(EntityPlayer player, TileResourceHarvesterBase te) {
 		super(player, te, te instanceof TileNodeHarvester ? ((TileNodeHarvester)te).getOutput() : null);
 		tile = te;
 
@@ -62,7 +62,7 @@ public class ContainerSFMiner extends CoreContainer {
 		return is;
 	}*/
 
-	private static class OverclockSlot extends Slot {
+	static class OverclockSlot extends Slot {
 
 		private final OverclockingInv reference;
 		private final int slotIndex;

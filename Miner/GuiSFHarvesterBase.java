@@ -3,13 +3,18 @@ package Reika.Satisforestry.Miner;
 import org.lwjgl.opengl.GL11;
 
 import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
 
 import Reika.DragonAPI.Libraries.IO.ReikaTextureHelper;
 import Reika.DragonAPI.Libraries.Rendering.ReikaGuiAPI;
+import Reika.DragonAPI.Libraries.Rendering.ReikaRenderHelper;
 import Reika.Satisforestry.Satisforestry;
 import Reika.Satisforestry.Blocks.BlockResourceNode.ResourceNode;
 import Reika.Satisforestry.Config.NodeResource;
+import Reika.Satisforestry.Miner.ContainerSFHarvester.OverclockSlot;
 import Reika.Satisforestry.Registry.SFBlocks;
 
 public abstract class GuiSFHarvesterBase<T extends TileResourceHarvesterBase> extends GuiContainer {
@@ -18,7 +23,7 @@ public abstract class GuiSFHarvesterBase<T extends TileResourceHarvesterBase> ex
 	protected final EntityPlayer player;
 
 	public GuiSFHarvesterBase(EntityPlayer ep, T te) {
-		super(new ContainerSFMiner(ep, te));
+		super(new ContainerSFHarvester(ep, te));
 		tile = te;
 		player = ep;
 
@@ -103,5 +108,52 @@ public abstract class GuiSFHarvesterBase<T extends TileResourceHarvesterBase> ex
 
 	/** Includes purity */
 	protected abstract float getNodeBaseYieldPerTick(NodeResource ri, ResourceNode te);
+
+	@Override
+	protected final void func_146977_a(Slot slot) {
+		super.func_146977_a(slot);
+		ReikaRenderHelper.renderSlotDebug(slot);
+		if (slot instanceof OverclockSlot) {
+			ItemStack held = player.inventory.getItemStack();
+			if (held != null && !slot.isItemValid(held)) {
+				int x = slot.xDisplayPosition;
+				int y = slot.yDisplayPosition;
+				int j = (width - xSize) / 2;
+				int k = (height - ySize) / 2;
+				if (ReikaGuiAPI.instance.isMouseInBox(x+j, x+j+16, y+k, y+k+16)) {
+					double inset = 1.5;
+					double w = 2.5;
+					double len = w / Math.sqrt(2);
+
+					double d1 = inset;
+					double d2 = inset + len;
+					double d3 = 16D - inset;
+					double d4 = d3 - len;
+
+					GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+					GL11.glDisable(GL11.GL_TEXTURE_2D);
+					GL11.glDisable(GL11.GL_LIGHTING);
+					GL11.glDisable(GL11.GL_CULL_FACE);
+					GL11.glDisable(GL11.GL_DEPTH_TEST);
+					Tessellator.instance.startDrawingQuads();
+					Tessellator.instance.setBrightness(240);
+					Tessellator.instance.setColorOpaque_I(0xE2934E);
+					Tessellator.instance.addVertex(x + d1, y + d2, 0);
+					Tessellator.instance.addVertex(x + d2, y + d1, 0);
+					Tessellator.instance.addVertex(x + d3,  y + d4, 0);
+					Tessellator.instance.addVertex(x + d4,  y + d3, 0);
+
+					Tessellator.instance.addVertex(x + d4,  y + d1, 0);
+					Tessellator.instance.addVertex(x + d3,  y + d2, 0);
+					Tessellator.instance.addVertex(x + d2, y + d3, 0);
+					Tessellator.instance.addVertex(x + d1, y + d4, 0);
+					Tessellator.instance.draw();
+					GL11.glPopAttrib();
+					//ReikaGuiAPI.instance.drawLine(x+inset, y+inset, x+16-inset, y+16-inset, 0xE2934E);
+					//ReikaGuiAPI.instance.drawLine(x+16-inset, y+inset, x+inset, y+16-inset, 0xE2934E);
+				}
+			}
+		}
+	}
 
 }

@@ -70,8 +70,7 @@ public class SFMusic {
 		if (!this.isLoaded())
 			return;
 		World world = Minecraft.getMinecraft().theWorld;
-		EntityPlayer ep = Minecraft.getMinecraft().thePlayer;
-		if (world != null && ep != null && Satisforestry.isPinkForest(world, MathHelper.floor_double(ep.posX), MathHelper.floor_double(ep.posZ)))
+		if (world != null)
 			this.tickMusicEngine(world);
 	}
 
@@ -363,6 +362,14 @@ public class SFMusic {
 	public void tickMusicEngine(World world) {
 		if (Minecraft.getMinecraft().gameSettings.getSoundLevel(SFClient.sfCategory) <= 0)
 			return;
+		EntityPlayer ep = Minecraft.getMinecraft().thePlayer;
+		if (ep == null)
+			return;
+		if (!Satisforestry.isPinkForest(world, MathHelper.floor_double(ep.posX), MathHelper.floor_double(ep.posZ))) {
+			if (currentMusic != null)
+				currentMusic.fadeOut(40);
+			return;
+		}
 		SoundHandler sh = Minecraft.getMinecraft().getSoundHandler();
 		StreamThread th = ReikaSoundHelper.getStreamingThread(sh);
 		if (th == null || !th.isAlive()) {

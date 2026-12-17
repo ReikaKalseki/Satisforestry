@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 import Reika.Satisforestry.AlternateRecipes.ContainerCrashSite;
 import Reika.Satisforestry.AlternateRecipes.GuiCrashSite;
 import Reika.Satisforestry.Blocks.BlockCrashSite.TileCrashSite;
-import Reika.Satisforestry.Miner.ContainerSFMiner;
+import Reika.Satisforestry.Miner.ContainerSFHarvester;
 import Reika.Satisforestry.Miner.GuiSFFracker;
 import Reika.Satisforestry.Miner.GuiSFMiner;
 import Reika.Satisforestry.Miner.TileFrackingPressurizer;
@@ -31,7 +31,7 @@ public class SFGuiHandler implements IGuiHandler {
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
 		TileEntity te = world.getTileEntity(x, y, z);
 		if (te instanceof TileResourceHarvesterBase) {
-			return new ContainerSFMiner(player, (TileResourceHarvesterBase)te);
+			return new ContainerSFHarvester(player, (TileResourceHarvesterBase)te);
 		}
 		else if (te instanceof TileCrashSite) {
 			return new ContainerCrashSite(player, (TileCrashSite)te);
